@@ -1,0 +1,315 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#141310">
+  <meta name="description" content="SAF Studios creates engaging mobile games and useful apps with thoughtful design and smooth experiences.">
+  <title>SAF Studios — Games & Apps</title>
+
+  <style>
+    :root {
+      --bg: #141310;
+      --surface: #1d1b17;
+      --surface2: #242119;
+      --gold: #d4af5a;
+      --gold-light: #f0d28c;
+      --text: #f7f3e9;
+      --muted: #aaa397;
+      --line: rgba(212,175,90,.18);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: Inter, "Segoe UI", Arial, sans-serif;
+      line-height: 1.7;
+    }
+    a { color: inherit; text-decoration: none; }
+    .container { width: min(1120px, 90%); margin: auto; }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background: rgba(20,19,16,.94);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--line);
+    }
+    nav {
+      min-height: 76px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+    .brand {
+      font-size: 21px;
+      font-weight: 800;
+      letter-spacing: 1.5px;
+    }
+    .brand span { color: var(--gold); }
+    .nav-links { display: flex; gap: 28px; color: var(--muted); font-size: 14px; }
+    .nav-links a:hover { color: var(--gold-light); }
+
+    .hero {
+      min-height: 590px;
+      display: grid;
+      place-items: center;
+      text-align: center;
+      padding: 100px 0;
+      background:
+        radial-gradient(ellipse at 50% 20%, rgba(212,175,90,.13), transparent 55%),
+        var(--bg);
+    }
+    .eyebrow {
+      color: var(--gold);
+      text-transform: uppercase;
+      letter-spacing: 4px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+    h1 {
+      font-size: clamp(43px, 8vw, 82px);
+      line-height: 1.08;
+      letter-spacing: -3px;
+      margin: 24px 0;
+    }
+    h1 span { color: var(--gold); }
+    .hero p {
+      color: var(--muted);
+      max-width: 650px;
+      margin: 0 auto 34px;
+      font-size: 17px;
+    }
+    .button {
+      display: inline-block;
+      padding: 13px 25px;
+      border-radius: 5px;
+      background: var(--gold);
+      color: #17140e;
+      font-weight: 750;
+      transition: .2s ease;
+    }
+    .button:hover { background: var(--gold-light); transform: translateY(-2px); }
+    .button-outline {
+      background: transparent;
+      color: var(--gold);
+      border: 1px solid var(--gold);
+      margin-left: 10px;
+    }
+
+    section { padding: 85px 0; }
+    .section-heading { margin-bottom: 38px; }
+    .section-heading h2 { font-size: clamp(30px, 5vw, 43px); margin: 8px 0; }
+    .section-heading p { color: var(--muted); }
+
+    .games {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 22px;
+    }
+    .game-card {
+      background: linear-gradient(145deg, var(--surface2), var(--surface));
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 30px;
+      min-height: 240px;
+      transition: .25s ease;
+    }
+    .game-card:hover { transform: translateY(-5px); border-color: var(--gold); }
+    .game-icon {
+      width: 58px;
+      height: 58px;
+      display: grid;
+      place-items: center;
+      border-radius: 14px;
+      background: rgba(212,175,90,.12);
+      font-size: 29px;
+      margin-bottom: 20px;
+    }
+    .game-card h3 { font-size: 23px; margin-bottom: 8px; }
+    .game-card p { color: var(--muted); font-size: 14px; margin-bottom: 18px; }
+    .tag { color: var(--gold); font-size: 12px; letter-spacing: 1px; text-transform: uppercase; }
+
+    .about-wrap {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 55px;
+      align-items: center;
+    }
+    .about-wrap h2 { font-size: clamp(30px, 5vw, 43px); line-height: 1.2; margin: 12px 0 20px; }
+    .about-wrap p { color: var(--muted); margin-bottom: 14px; }
+    .statement {
+      border-left: 2px solid var(--gold);
+      padding: 25px;
+      background: var(--surface);
+      border-radius: 0 10px 10px 0;
+      color: var(--gold-light);
+      font-size: 20px;
+    }
+
+    .contact-box {
+      text-align: center;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 55px 25px;
+      background: radial-gradient(ellipse at top, rgba(212,175,90,.1), transparent 70%), var(--surface);
+    }
+    .contact-box h2 { font-size: clamp(30px, 5vw, 43px); margin: 10px 0; }
+    .contact-box p { color: var(--muted); margin-bottom: 25px; }
+    .email { color: var(--gold-light); overflow-wrap: anywhere; }
+
+    footer {
+      border-top: 1px solid var(--line);
+      padding: 28px 0;
+      color: var(--muted);
+      font-size: 13px;
+    }
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+    .footer-links { display: flex; gap: 20px; flex-wrap: wrap; }
+    .footer-links a:hover { color: var(--gold); }
+
+    @media (max-width: 700px) {
+      nav { align-items: flex-start; flex-direction: column; padding: 17px 0; gap: 10px; }
+      .nav-links { gap: 17px; flex-wrap: wrap; font-size: 13px; }
+      .hero { min-height: 520px; padding: 80px 0; }
+      h1 { letter-spacing: -1.5px; }
+      .games, .about-wrap { grid-template-columns: 1fr; }
+      .about-wrap { gap: 25px; }
+      section { padding: 65px 0; }
+      .button-outline { margin: 12px 0 0; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        scroll-behavior: auto !important;
+        transition-duration: .01ms !important;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <div class="container">
+      <nav>
+        <a class="brand" href="#home">SAF <span>STUDIOS</span></a>
+        <div class="nav-links">
+          <a href="#home">Home</a>
+          <a href="#games">Our Apps</a>
+          <a href="#about">About</a>
+          <a href="#contact">Contact</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="container">
+        <div class="eyebrow">Independent App & Game Studio</div>
+        <h1>Creating Digital<br><span>Experiences.</span></h1>
+        <p>
+          We build mobile games and applications designed to entertain,
+          inspire and make everyday digital experiences better.
+        </p>
+        <a class="button" href="#games">Explore Our Apps</a>
+        <a class="button button-outline" href="#about">Discover SAF Studios</a>
+      </div>
+    </section>
+
+    <section id="games">
+      <div class="container">
+        <div class="section-heading">
+          <div class="eyebrow">Our Portfolio</div>
+          <h2>Games & Applications</h2>
+          <p>Explore what we're building at SAF Studios.</p>
+        </div>
+
+        <div class="games">
+          <article class="game-card">
+            <div class="game-icon">🐱</div>
+            <div class="tag">Mobile Game</div>
+            <h3>Meowtopia: Kitty Sudoku</h3>
+            <p>
+              A charming Sudoku experience with adorable cats,
+              relaxing gameplay and puzzles to enjoy.
+            </p>
+            <a class="button" href="https://play.google.com/store/apps/details?id=com.safstudios.meowtopia" target="_blank" rel="noopener noreferrer">View on Google Play ↗</a>
+          </article>
+
+          <article class="game-card">
+            <div class="game-icon">🧮</div>
+            <div class="tag">Utility Application</div>
+            <h3>Calciverse</h3>
+            <p>
+              An all-in-one calculator project designed to bring
+              useful calculation tools together in one place.
+            </p>
+            <span class="tag">In Development</span>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="about">
+      <div class="container about-wrap">
+        <div>
+          <div class="eyebrow">Who We Are</div>
+          <h2>Built with creativity. Driven by ideas.</h2>
+          <p>
+            SAF Studios is an independent digital studio focused on
+            creating mobile applications and games.
+          </p>
+          <p>
+            Our approach combines thoughtful design, reliable technology
+            and attention to the details that make products enjoyable to use.
+          </p>
+        </div>
+        <div class="statement">
+          Our goal is simple: create meaningful digital experiences
+          that people enjoy coming back to.
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="container">
+        <div class="contact-box">
+          <div class="eyebrow">Get in Touch</div>
+          <h2>Let's Connect.</h2>
+          <p>For business inquiries, feedback or support, contact us.</p>
+          <a class="button" href="mailto:official.safstudios@gmail.com">Contact SAF Studios</a>
+          <p style="margin-top:20px;margin-bottom:0">
+            <a class="email" href="mailto:official.safstudios@gmail.com">official.safstudios@gmail.com</a>
+          </p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <div>© <span id="year"></span> SAF Studios. All rights reserved.</div>
+      <div class="footer-links">
+        <a href="https://officialsafstudios.github.io/saf-studios-Meowtopia-privacy-policy/" target="_blank" rel="noopener noreferrer">Privacy Policy</a>
+        <a href="/app-ads.txt">app-ads.txt</a>
+        <a href="https://github.com/officialsafstudios" target="_blank" rel="noopener noreferrer">GitHub</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
